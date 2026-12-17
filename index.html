@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AOS The Kitchen · Sushi, tacos e brace a Siderno</title>
+<meta name="description" content="AOS The Kitchen, Siderno: sushi, tacos e carne alla brace. Pranzo e cena, prenotazioni su WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c0b0a; --char:#141210; --char2:#1c1916; --line:rgba(236,227,211,.12);
+  --bone:#ece3d3; --sand:#d8c7a8; --card:#e4d6bd; --muted:#9a8f7f; --amber:#c98a4b; --ember:#e0703a;
+  --serif:"Cormorant Garamond", "Times New Roman", serif; --sans:"Jost", system-ui, sans-serif;
+  --pad:clamp(20px,5vw,72px); --max:1240px; --top:68px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--bone);font:300 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+em{font-style:italic;color:var(--sand)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font:400 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--amber)}
+h2.big{font:400 clamp(38px,5.4vw,74px)/1.02 var(--serif);letter-spacing:-.01em}
+.lead{font-size:clamp(17px,1.4vw,20px);color:#cfc5b4;max-width:56ch}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 26px;border-radius:999px;border:1px solid var(--bone);font:400 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;background:transparent;transition:background .3s,color .3s,border-color .3s}
+.btn:hover{background:var(--bone);color:var(--ink)}
+.btn.fill{background:var(--bone);color:var(--ink)}
+.btn.fill:hover{background:var(--sand);border-color:var(--sand)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- logo ---------- */
+.logo{display:block;color:var(--bone)}
+
+/* ---------- top bar ---------- */
+.announce{position:fixed;top:0;left:0;right:0;z-index:60;height:34px;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--card);color:var(--ink);font:400 12.5px/1 var(--sans);letter-spacing:.04em;padding:0 44px;transition:transform .4s}
+.announce b{font-weight:500}
+.announce button{position:absolute;right:10px;background:none;border:0;cursor:pointer;font-size:14px;padding:8px}
+.announce .short{display:none}
+body.ann-off .announce{transform:translateY(-100%)}
+.topbar{position:fixed;top:34px;left:0;right:0;z-index:50;height:var(--top);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);transition:top .4s,background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+body.ann-off .topbar{top:0}
+.topbar.solid{background:rgba(12,11,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.topbar .logo{width:104px}
+.topbar nav{display:flex;gap:34px;font:400 12.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.topbar nav a{opacity:.8;transition:opacity .2s}
+.topbar nav a:hover{opacity:1}
+.topbar .right{display:flex;align-items:center;gap:14px}
+.topbar .btn{height:40px;padding:0 20px;font-size:12px}
+.burger{display:none;width:42px;height:42px;border:0;background:none;cursor:pointer}
+.burger svg{width:26px;height:26px}
+.drawer{position:fixed;inset:0;z-index:70;background:var(--ink);display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);gap:8px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.drawer.open{opacity:1;visibility:visible}
+.drawer a{font:400 44px/1.25 var(--serif)}
+.drawer .close{position:absolute;top:20px;right:18px;width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:22px}
+.drawer small{margin-top:28px;color:var(--muted);font-size:14px;line-height:1.7}
+
+/* ---------- intro ---------- */
+.intro{position:relative;height:720vh;background:#000}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#smoke{pointer-events:none}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 38%,rgba(0,0,0,0) 62%),linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 40%)}
+.cap{position:absolute;left:var(--pad);bottom:clamp(90px,16vh,170px);max-width:min(560px,86vw);opacity:0;will-change:opacity,transform;pointer-events:none}
+.cap h1{font:400 clamp(46px,7vw,104px)/.98 var(--serif);letter-spacing:-.015em;margin:16px 0 18px}
+.cap h2{font:400 clamp(40px,5.6vw,82px)/1 var(--serif);letter-spacing:-.01em;margin:14px 0 16px}
+.cap p{color:#d9cfbe;font-size:clamp(16px,1.3vw,19px);max-width:42ch}
+.cap .num{font:400 13px/1 var(--sans);letter-spacing:.3em;color:var(--amber)}
+.endcard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;padding:0 var(--pad)}
+.endcard .logo{width:min(380px,70vw);filter:drop-shadow(0 0 30px rgba(0,0,0,.6))}
+.endcard .where{margin-top:22px;font:400 12.5px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--sand)}
+.endcard .choose{margin-top:46px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.endcard .choose h3{font:italic 400 clamp(24px,2.4vw,32px)/1 var(--serif);color:var(--sand)}
+.endcard .choose .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font:400 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#cfc5b4;transition:opacity .4s}
+.cue i{width:1px;height:38px;background:linear-gradient(var(--bone),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.chapters{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;transition:opacity .4s}
+.chapters button{display:flex;align-items:center;justify-content:flex-end;gap:12px;background:none;border:0;cursor:pointer;font:400 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:#cfc5b4;opacity:.55;transition:opacity .3s}
+.chapters button i{width:22px;height:1px;background:currentColor;transition:width .3s}
+.chapters button.on{opacity:1;color:var(--bone)}
+.chapters button.on i{width:44px;background:var(--amber)}
+.skip{position:absolute;right:var(--pad);bottom:24px;background:none;border:0;cursor:pointer;font:400 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:#cfc5b4;transition:opacity .4s}
+.loader{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .8s,visibility .8s;z-index:3}
+.loader .logo{width:150px;opacity:.9}
+.loader b{display:block;width:150px;height:1px;background:rgba(236,227,211,.18);overflow:hidden}
+.loader b i{display:block;height:100%;background:var(--bone);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.loader.done{opacity:0;visibility:hidden}
+
+/* ---------- sections ---------- */
+.sec{padding:clamp(90px,12vw,160px) 0;position:relative}
+main section[id]{scroll-margin-top:calc(var(--top) + 34px)}
+body.ann-off main section[id]{scroll-margin-top:var(--top)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(34px,5vw,60px)}
+.sec-head .eyebrow{display:block;margin-bottom:18px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* menu */
+.menu-tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.search{position:relative}
+.search input{height:46px;width:min(300px,80vw);border-radius:999px;border:1px solid var(--line);background:var(--char);padding:0 20px 0 44px;font-size:15px;outline:none;transition:border-color .2s}
+.search input:focus{border-color:var(--sand)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:17px;height:17px;opacity:.6}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:38px;border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;background:none;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;padding:12px 16px 16px;cursor:pointer;font:400 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .2s,border-color .2s}
+.tabs button.on{color:var(--bone);border-color:var(--amber)}
+.tabs button:hover{color:var(--bone)}
+.menu-body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,80px);align-items:start}
+.menu-photo{position:sticky;top:calc(var(--top) + 60px);aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--char)}
+.menu-photo img{width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform 1.2s}
+.menu-photo img.out{opacity:0;transform:scale(1.04)}
+.menu-photo figcaption{position:absolute;left:18px;bottom:16px;right:18px;font:italic 400 20px/1.2 var(--serif);text-shadow:0 1px 16px rgba(0,0,0,.7)}
+.group+.group{margin-top:44px}
+.group h3{font:italic 400 28px/1 var(--serif);color:var(--sand);margin-bottom:12px}
+.group .gnote{color:var(--muted);font-size:14.5px;margin:-4px 0 14px}
+.dish{padding:18px 0;border-bottom:1px solid var(--line)}
+.dish .row{display:flex;align-items:baseline;gap:12px}
+.dish .name{font:500 23px/1.2 var(--serif);letter-spacing:.005em}
+.dish .dots{flex:1;border-bottom:1px dotted rgba(236,227,211,.25);transform:translateY(-5px);min-width:20px}
+.dish .price{font:400 16px/1 var(--sans);letter-spacing:.04em;white-space:nowrap}
+.dish .price.ask{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dish .desc{color:#bdb3a3;font-size:15px;margin-top:6px;max-width:58ch}
+.dish .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.tag{font:400 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:6px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.tag.pop{border-color:rgba(201,138,75,.5);color:var(--amber)}
+.tag.new{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.empty{color:var(--muted);padding:30px 0;font-size:16px}
+.menu-foot{margin-top:40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.menu-foot a{border-bottom:1px solid currentColor}
+
+/* lunch */
+.lunch{background:var(--char)}
+.lunch-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(30px,5vw,80px);align-items:center}
+.lunch-card{background:var(--card);color:var(--ink);padding:clamp(34px,4vw,56px);border-radius:3px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.lunch-card .logo{color:var(--ink);width:110px;margin:0 auto 18px}
+.lunch-card h3{font:500 clamp(30px,3vw,40px)/1 var(--serif);letter-spacing:.04em;text-transform:uppercase;margin-bottom:26px}
+.lunch-card .m{padding:20px 0;border-top:1px solid rgba(12,11,10,.18)}
+.lunch-card .m b{display:block;font:500 22px/1 var(--serif);letter-spacing:.08em;text-transform:uppercase}
+.lunch-card .m b span{font-family:var(--sans);font-weight:400;font-size:19px;letter-spacing:.02em}
+.lunch-card .m p{font-size:14.5px;margin-top:8px;color:#3b342c}
+.lunch-card .hrs{margin-top:16px;font:400 12px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.lunch-text .lead{margin:22px 0 30px}
+.lunch-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
+.lunch-photos img{aspect-ratio:4/5;object-fit:cover;border-radius:3px;width:100%}
+
+/* moments */
+.moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.moment{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:3px;background:var(--char)}
+.moment img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.moment:hover img{transform:scale(1.05)}
+.moment .txt{position:absolute;inset:auto 0 0 0;padding:26px 24px 24px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.moment .when{font:400 11.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--amber)}
+.moment h3{font:400 34px/1.05 var(--serif);margin:10px 0 8px}
+.moment p{font-size:15px;color:#d5cbba}
+
+/* place */
+.place-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(70px,8vw,110px);gap:clamp(10px,1.4vw,18px)}
+.place-grid figure{overflow:hidden;border-radius:3px;background:var(--char)}
+.place-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.place-grid figure:hover img{transform:scale(1.04)}
+.p1{grid-column:1/6;grid-row:span 5}.p2{grid-column:6/9;grid-row:span 3}.p3{grid-column:9/13;grid-row:span 4}
+.p4{grid-column:6/9;grid-row:span 3}.p5{grid-column:9/13;grid-row:span 3}.p6{grid-column:1/6;grid-row:span 2}
+.place-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:56px;padding-top:36px;border-top:1px solid var(--line)}
+.place-info b{display:block;font:400 11.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+.place-info p{font-size:16px;color:#d5cbba}
+.credit{margin-top:18px;color:var(--muted);font-size:13px}
+
+/* reviews */
+.voices{background:var(--char)}
+.score{display:flex;gap:34px;flex-wrap:wrap}
+.score div{font:400 13px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.score b{display:block;font:400 54px/1 var(--serif);letter-spacing:0;color:var(--bone);text-transform:none;margin-bottom:6px}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.quote{border-top:1px solid var(--line);padding-top:26px}
+.quote .stars{color:var(--amber);letter-spacing:.2em;font-size:13px}
+.quote p{font:italic 400 clamp(23px,2vw,28px)/1.25 var(--serif);margin:16px 0 16px}
+.quote small{color:var(--muted);font-size:13px;letter-spacing:.08em}
+
+/* booking */
+.book-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,5vw,90px);align-items:start}
+.hours{margin-top:36px;border-top:1px solid var(--line)}
+.hours div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.hours div span:first-child{color:var(--muted)}
+.contact-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+form.book{background:var(--char);border:1px solid var(--line);border-radius:4px;padding:clamp(24px,3vw,40px)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);border-radius:999px;padding:4px;margin-bottom:22px}
+.seg button{height:44px;border:0;border-radius:999px;background:none;cursor:pointer;font:400 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:background .25s,color .25s}
+.seg button.on{background:var(--bone);color:var(--ink)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font:400 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{height:50px;border-radius:3px;border:1px solid var(--line);background:var(--ink);padding:0 14px;font-size:16px;outline:none;transition:border-color .2s;color-scheme:dark}
+.field textarea{height:92px;padding:12px 14px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--sand)}
+.seats{display:flex;gap:8px;flex-wrap:wrap}
+.seats button{height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-size:14px;color:#cfc5b4;transition:all .2s}
+.seats button.on{border-color:var(--sand);color:var(--bone);background:rgba(216,199,168,.08)}
+form.book .btn{width:100%;justify-content:center;margin-top:24px;height:54px}
+form.book .fine{margin-top:14px;color:var(--muted);font-size:13.5px;text-align:center}
+.err{color:#e8a27a;font-size:14px;margin-top:12px;text-align:center;min-height:1em}
+
+/* beach + footer */
+.beach{position:relative;overflow:hidden;padding:clamp(80px,10vw,130px) 0;background:radial-gradient(120% 140% at 80% 0%,#1c2a2c 0%,#0f1516 45%,var(--ink) 100%)}
+.beach .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.beach h2{font:400 clamp(36px,4.6vw,64px)/1.02 var(--serif)}
+.beach p{color:#c3c9c4;margin-top:14px;max-width:46ch}
+footer{padding:70px 0 34px;border-top:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+footer .logo{width:130px;margin-bottom:18px}
+footer h4{font:400 11.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+footer p,footer a{font-size:15px;color:#cfc5b4;line-height:1.9}
+footer a:hover{color:var(--bone)}
+.fbot{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.wa{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;background:var(--bone);color:var(--ink);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .3s,opacity .4s}
+.wa:hover{transform:scale(1.06)}
+.wa svg{width:26px;height:26px}
+.wa.hide{opacity:0;pointer-events:none;transform:scale(.8)}
+
+@media (max-width:980px){
+  .topbar nav,.topbar .right .btn{display:none}
+  .burger{display:block}
+  .menu-body,.lunch-grid,.book-grid{grid-template-columns:1fr}
+  .menu-photo{position:relative;top:0;aspect-ratio:16/10}
+  .moments,.quotes{grid-template-columns:1fr}
+  .moment{aspect-ratio:4/3}
+  .place-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+  .place-grid figure{grid-column:auto!important;grid-row:auto!important;aspect-ratio:3/4}
+  .place-grid .p1{grid-column:1/-1!important;aspect-ratio:4/3}
+  .place-info{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .chapters{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .announce .long{display:none}.announce .short{display:inline}
+  .fields{grid-template-columns:1fr}
+  .shade{background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 50%,rgba(0,0,0,.1) 100%)}
+  .cap{bottom:110px}
+  .fgrid{grid-template-columns:1fr}
+  .lunch-photos{grid-template-columns:1fr 1fr}
+  .skip{left:50%;right:auto;transform:translateX(-50%);bottom:auto;top:calc(34px + var(--top) + 10px)}
+  body.ann-off .skip{top:calc(var(--top) + 10px)}
+  .cue{bottom:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- logo ΛOS -->
+  <symbol id="aos" viewBox="0 0 200 74">
+    <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6,56 31,6 56,56"/>
+      <circle cx="100" cy="31" r="25"/>
+      <polyline points="190,6 148,27 190,36 150,56"/>
+    </g>
+    <text x="100" y="72" text-anchor="middle" fill="currentColor" font-family="Jost, system-ui, sans-serif" font-weight="500" font-size="7.5" letter-spacing="3.2">KITCHEN</text>
+  </symbol>
+</svg>
+
+<div class="announce" id="announce"><span class="long">Natale: chiusi <b>24, 25 e 31 dicembre</b> · a dicembre aperti anche il lunedì</span><span class="short">Chiusi <b>24, 25 e 31/12</b></span><button id="annClose" aria-label="Chiudi avviso">✕</button></div>
+
+<header class="topbar" id="topbar">
+  <a href="#top" class="logo" aria-label="AOS The Kitchen"><svg class="logo" viewBox="0 0 200 74"><use href="#aos"/></svg></a>
+  <nav aria-label="Principale"><a href="#menu">Menu</a><a href="#pranzo">Pranzo</a><a href="#locale">Il locale</a><a href="#prenota">Contatti</a></nav>
+  <div class="right">
+    <a class="btn" href="#prenota">Prenota</a>
+    <button class="burger" id="burger" aria-label="Apri menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9h16M4 15h16"/></svg></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <button class="close" id="drawerClose" aria-label="Chiudi menu">✕</button>
+  <a href="#menu">Il menu</a><a href="#pranzo">Pranzo</a><a href="#momenti">Appuntamenti</a><a href="#locale">Il locale</a><a href="#prenota">Prenota</a>
+  <small>Via Amendola 32, Siderno<br>320 623 6229</small>
+</div>
+
+<main id="top">
+<section class="intro" id="intro" aria-label="Sushi, tacos e brace">
+  <div class="stage" id="stage">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <canvas id="smoke" aria-hidden="true"></canvas>
+    <div class="shade" id="shade"></div>
+
+    <div class="cap" data-a="0" data-b=".075" data-first>
+      <span class="num">AOS · Siderno</span>
+      <h1>Sushi, tacos <em>e brace.</em></h1>
+      <p>Una sola regola: la massima qualità delle materie prime.</p>
+    </div>
+    <div class="cap" data-a=".1" data-b=".3">
+      <span class="num">01 · SUSHI</span>
+      <h2>Il taglio, <em>prima di tutto.</em></h2>
+      <p>Nigiri, roll e crudi preparati al momento, dal salmone al gambero rosso fino al wagyu scottato.</p>
+    </div>
+    <div class="cap" data-a=".38" data-b=".58">
+      <span class="num">02 · TACOS</span>
+      <h2>Tortilla di mais, <em>anima fusion.</em></h2>
+      <p>Salmone, tonno, mazzancolle in tempura. E ogni giovedì è Thursday Tacos.</p>
+    </div>
+    <div class="cap" data-a=".66" data-b=".84">
+      <span class="num">03 · BRACE</span>
+      <h2>Non solo <em>sushi e tacos.</em></h2>
+      <p>Picanha, Cuberoll argentino e Ribeye di Wagyu A5, alla brace.</p>
+    </div>
+
+    <div class="endcard" id="endcard">
+      <svg class="logo" viewBox="0 0 200 74" aria-label="AOS The Kitchen"><use href="#aos"/></svg>
+      <div class="where">Via Amendola 32 · Siderno</div>
+      <div class="choose">
+        <h3>Da dove cominciamo?</h3>
+        <div class="row">
+          <a class="btn fill" href="#menu">Il menu</a>
+          <a class="btn" href="#prenota">Prenota un tavolo</a>
+          <a class="btn" href="#pranzo">Pranzo di lavoro</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="chapters" id="chapters" aria-label="Capitoli dell'intro">
+      <button data-go=".1">Sushi<i></i></button>
+      <button data-go=".38">Tacos<i></i></button>
+      <button data-go=".66">Brace<i></i></button>
+    </nav>
+    <div class="cue" id="cue"><i></i>Scorri</div>
+    <button class="skip" id="skip">Salta l'intro ↓</button>
+    <div class="loader" id="loader"><svg class="logo" viewBox="0 0 200 74"><use href="#aos"/></svg><b><i id="loadBar"></i></b></div>
+  </div>
+</section>
+
+<!-- ======================= MENU ======================= -->
+<section class="sec" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Il menu</span><h2 class="big">Giappone, Messico <em>e Mediterraneo.</em></h2></div>
+      <div class="menu-tools">
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Cerca un piatto o un ingrediente" aria-label="Cerca nel menu"></label>
+      </div>
+    </div>
+    <div class="tabs reveal" id="tabs" role="tablist"></div>
+    <div class="menu-body">
+      <figure class="menu-photo reveal" id="menuPhoto"><img id="menuImg" alt=""><figcaption id="menuCap"></figcaption></figure>
+      <div id="menuList" aria-live="polite"></div>
+    </div>
+    <div class="menu-foot">
+      <span>Allergeni indicati con i numeri della legenda in sala. Per intolleranze chiedi al personale.</span>
+      <a href="https://deliveroo.it/it/menu/reggio-calabria/siderno/aos-kitchen-via-amendola-32-b" target="_blank" rel="noopener">Ordina a domicilio su Deliveroo ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PRANZO ======================= -->
+<section class="sec lunch" id="pranzo">
+  <div class="wrap lunch-grid">
+    <div class="lunch-text reveal">
+      <span class="eyebrow">Novità · da dicembre</span>
+      <h2 class="big" style="margin-top:18px">Il pranzo, <em>da AOS.</em></h2>
+      <p class="lead">Aperti anche a mezzogiorno, con il menu alla carta e le proposte della settimana. Per un pranzo di lavoro, un appuntamento informale o un momento solo tuo.</p>
+      <a class="btn fill" href="#prenota" data-meal="pranzo">Prenota il pranzo</a>
+      <div class="lunch-photos"><img src="foto/pranzo_1.jpg" alt="Poke bowl servita su sottopiatto in rattan" loading="lazy"><img src="foto/pranzo_2.jpg" alt="Tagliere di carne alla brace con salsa e lime" loading="lazy"></div>
+    </div>
+    <div class="lunch-card reveal">
+      <svg class="logo" viewBox="0 0 200 74"><use href="#aos"/></svg>
+      <h3>Business lunch</h3>
+      <div class="m"><b>Menu Poke · <span>€ 14</span></b><p>Un poke a scelta<br>Bibita e caffè</p></div>
+      <div class="m"><b>Menu Fusion · <span>€ 18</span></b><p>Un taco, un roll<br>Bibita e caffè</p></div>
+      <div class="m"><b>Menu Brace · <span>€ 22</span></b><p>Un secondo alla brace, un contorno<br>Bibita e caffè</p></div>
+      <div class="hrs">Da martedì a domenica · 12:30 – 15:30</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= MOMENTI ======================= -->
+<section class="sec" id="momenti">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">Appuntamenti</span><h2 class="big">Le serate <em>da segnare.</em></h2></div></div>
+    <div class="moments">
+      <article class="moment reveal"><img src="foto/tacos_1.jpg" alt="Taco con tartare di tonno su supporto in acciaio" loading="lazy"><div class="txt"><span class="when">Ogni giovedì</span><h3>Thursday Tacos</h3><p>Il giovedì è dei tacos: tortilla di mais e i nostri ripieni fusion.</p></div></article>
+      <article class="moment reveal"><img src="foto/brace_3.jpg" alt="Fette di carne alla brace al sangue" loading="lazy"><div class="txt"><span class="when">Nuovo menu</span><h3>Steak AOS</h3><p>Picanha e Cuberoll argentino, preparati con cura e precisione.</p></div></article>
+      <article class="moment reveal"><img src="foto/sushi_1.jpg" alt="Nigiri di wagyu sollevato con le bacchette" loading="lazy"><div class="txt"><span class="when">Nuovo menu</span><h3>Wagyu A5</h3><p>La carne giapponese che fa impazzire il palato: nel ribeye e nei nigiri scottati.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= IL LOCALE ======================= -->
+<section class="sec" id="locale" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">Il locale</span><h2 class="big">Legno, rattan <em>e luce filtrata.</em></h2></div><p class="lead" style="max-width:44ch">Sala e sushi bar in Via Amendola, a Siderno: tavoli in pietra e legno, sedie in rattan, la luce che passa dalle veneziane.</p></div>
+    <div class="place-grid reveal">
+      <figure class="p1"><img src="foto/locale_1.jpg" alt="Sala con tavoli apparecchiati e sedie in rattan" loading="lazy"></figure>
+      <figure class="p2"><img src="foto/locale_2.jpg" alt="Bancone in pietra con piatti e tazze in ceramica" loading="lazy"></figure>
+      <figure class="p3"><img src="foto/locale_3.jpg" alt="Tavolo vicino alla finestra con le veneziane" loading="lazy"></figure>
+      <figure class="p4"><img src="foto/locale_5.jpg" alt="Tavolo apparecchiato visto dall'alto" loading="lazy"></figure>
+      <figure class="p5"><img src="foto/locale_6.jpg" alt="Ospite in controluce con un calice di vino" loading="lazy"></figure>
+      <figure class="p6"><img src="foto/locale_4.jpg" alt="Coperto su sottopiatto in rattan" loading="lazy" style="object-position:50% 60%"></figure>
+    </div>
+    <div class="place-info">
+      <div class="reveal"><b>Dove</b><p>Via Amendola 32/B, 89048 Siderno (RC)<br><a href="https://maps.google.com/?q=AOS+Kitchen+Via+Amendola+32+Siderno" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor">Apri in Google Maps ↗</a></p></div>
+      <div class="reveal"><b>Quando</b><p>Pranzo 12:30 – 15:30<br>Cena 19:30 – 01:00<br>Lunedì riposo</p></div>
+      <div class="reveal"><b>Al tavolo o al bancone</b><p>Prenota in sala o al sushi bar, per vedere il taglio da vicino.</p></div>
+    </div>
+    <p class="credit">Foto: @vivianaafalco per AOS The Kitchen</p>
+  </div>
+</section>
+
+<!-- ======================= RECENSIONI ======================= -->
+<section class="sec voices" id="voci">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Dicono di noi</span><h2 class="big">Una piacevole <em>scoperta.</em></h2></div>
+      <div class="score"><div><b>4,8</b>Google · 11 recensioni</div><div><b>4,7</b>Deliveroo · 12 recensioni</div></div>
+    </div>
+    <div class="quotes">
+      <figure class="quote reveal"><span class="stars">★★★★★</span><p>«Ci voleva un ristorante di sushi di un livello così alto nella zona.»</p><small>Recensione su Google</small></figure>
+      <figure class="quote reveal"><span class="stars">★★★★★</span><p>«Una piacevolissima scoperta a Siderno.»</p><small>Recensione su Google</small></figure>
+      <figure class="quote reveal"><span class="stars">★★★★★</span><p>«Complimenti a tutto lo staff, sicuramente da consigliare e da ritornarci.»</p><small>Recensione su Google</small></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PRENOTA ======================= -->
+<section class="sec" id="prenota">
+  <div class="wrap book-grid">
+    <div class="reveal">
+      <span class="eyebrow">Prenota</span>
+      <h2 class="big" style="margin-top:18px">Ti aspettiamo <em>da AOS.</em></h2>
+      <p class="lead" style="margin-top:22px">Scegli giorno, ora e posti: ti apriamo WhatsApp con il messaggio già scritto, il ristorante ti conferma il tavolo.</p>
+      <div class="hours">
+        <div><span>Martedì – domenica</span><span>12:30 – 15:30 · 19:30 – 01:00</span></div>
+        <div><span>Lunedì</span><span>Riposo</span></div>
+        <div><span>Telefono</span><a href="tel:+393206236229">320 623 6229</a></div>
+      </div>
+      <div class="contact-row">
+        <a class="btn" href="tel:+393206236229"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Chiama</a>
+        <a class="btn" href="https://www.instagram.com/aosthekitchen/" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
+    </div>
+    <form class="book reveal" id="book" novalidate>
+      <div class="seg" role="radiogroup" aria-label="Pranzo o cena"><button type="button" data-meal="pranzo">Pranzo</button><button type="button" data-meal="cena" class="on">Cena</button></div>
+      <div class="fields">
+        <div class="field"><label for="fDate">Giorno</label><input id="fDate" type="date" required></div>
+        <div class="field"><label for="fTime">Ora</label><select id="fTime"></select></div>
+        <div class="field"><label for="fPeople">Persone</label><select id="fPeople"></select></div>
+        <div class="field"><label for="fName">Nome</label><input id="fName" type="text" autocomplete="name" placeholder="Il tuo nome" required></div>
+        <div class="field full"><label>Dove preferisci</label><div class="seats" id="seats"><button type="button" class="on" data-v="">Indifferente</button><button type="button" data-v="in sala">In sala</button><button type="button" data-v="al sushi bar">Al sushi bar</button></div></div>
+        <div class="field full"><label for="fNote">Note</label><textarea id="fNote" placeholder="Allergie, compleanno, seggiolone…"></textarea></div>
+      </div>
+      <button class="btn fill" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Invia su WhatsApp</button>
+      <div class="err" id="err" role="alert"></div>
+      <p class="fine">La prenotazione vale quando il ristorante ti risponde.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ======================= BEACH CLUB ======================= -->
+<section class="beach">
+  <div class="wrap reveal">
+    <div><span class="eyebrow" style="color:#9fc2bf">AOS Beach Club</span><h2 style="margin-top:16px">D'estate, AOS <em style="color:#cfe0dc">è anche sul mare.</em></h2><p>Beach, club e pesce: la stessa firma, con i piedi nella sabbia.</p></div>
+    <a class="btn" href="https://www.instagram.com/aosbeachclub/" target="_blank" rel="noopener">@aosbeachclub ↗</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><svg class="logo" viewBox="0 0 200 74"><use href="#aos"/></svg><p>Sushi, tacos e brace.<br>Siderno, Calabria.</p></div>
+      <div><h4>Dove</h4><p>Via Amendola 32/B<br>89048 Siderno (RC)</p></div>
+      <div><h4>Orari</h4><p>Mar – Dom<br>12:30 – 15:30 · 19:30 – 01:00</p></div>
+      <div><h4>Contatti</h4><p><a href="tel:+393206236229">320 623 6229</a><br><a href="https://www.instagram.com/aosthekitchen/" target="_blank" rel="noopener">@aosthekitchen</a><br><a href="https://www.instagram.com/aosbeachclub/" target="_blank" rel="noopener">@aosbeachclub</a></p></div>
+    </div>
+    <div class="fbot"><span>© <span id="yr"></span> AOS The Kitchen · Foto @vivianaafalco</span><span>Concept di redesign · ONIT Production · non è il sito ufficiale</span></div>
+  </div>
+</footer>
+
+<script src="frames/info.js"></script>
+<a class="wa" id="wa" href="https://wa.me/393206236229" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a3.5 3.5 0 0 1-1.8-1.8l.8-1-1-2z" fill="currentColor" stroke="none"/></svg></a>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+const range = (a, b, v) => clamp((v - a) / (b - a));
+const sstep = (a, b, v) => { const t = range(a, b, v); return t * t * (3 - 2 * t); };
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= intro ================= */
+// Tre scene nel buio: sushi → tacos → brace, poi il fumo lascia il logo.
+// Senza frames/info.js ogni scena usa due foto vere del locale con un lento zoom (versione provvisoria).
+// Quando ci sono i video Higgsfield, frames/info.js definisce window.INTRO_FRAMES = { sushi: {n, m}, tacos: {...}, brace: {...}, ext: [...] }
+// e ogni scena usa i fotogrammi frames/<scena>/f_0001… (frames_m/<scena>/ in verticale sul telefono).
+const SCENES = [
+  { id: 'sushi', a: .075, b: .34, img: ['foto/sushi_1.jpg', 'foto/sushi_2.jpg'], fy: [.6, .55] },
+  { id: 'tacos', a: .34, b: .62, img: ['foto/tacos_1.jpg', 'foto/tacos_3.jpg'], fy: [.55, .5] },
+  { id: 'brace', a: .62, b: .9, img: ['foto/brace_1.jpg', 'foto/brace_4.jpg'], fy: [.45, .5] },
+];
+const FR = window.INTRO_FRAMES || null;
+const intro = $('#intro'), stage = $('#stage'), cv = $('#cv'), g = cv.getContext('2d');
+const sm = $('#smoke'), sg = sm.getContext('2d');
+const caps = $$('.cap'), endcard = $('#endcard'), cue = $('#cue'), chapters = $('#chapters'), skip = $('#skip'), shade = $('#shade');
+const imgs = new Map();
+let W = 1, H = 1, DPR = 1, P = 0, lastKey = '', running = false, EXT = 'jpg', mode = '';
+
+function load(src) {
+  if (imgs.has(src)) return imgs.get(src);
+  const im = new Image(); im.decoding = 'async'; im.src = src; imgs.set(src, im); return im;
+}
+const ok = im => im && im.complete && im.naturalWidth > 0;
+const portrait = () => W < H;
+const useM = sc => portrait() && FR[sc.id].m;
+const seqSrc = (sc, i) => `${useM(sc) ? 'frames_m' : 'frames'}/${sc.id}/f_${String(i + 1).padStart(4, '0')}.${EXT}`;
+
+// loading: coarse to fine (one frame in six of every scene, then the rest); the loader lifts after the coarse pass
+const STEP = 6;
+function startLoading() {
+  const list = [];
+  let first;
+  if (FR) {
+    SCENES.forEach(sc => { for (let i = 0; i < FR[sc.id].n; i += STEP) list.push(seqSrc(sc, i)); });
+    first = list.length;
+    SCENES.forEach(sc => { for (let i = 0; i < FR[sc.id].n; i++) if (i % STEP) list.push(seqSrc(sc, i)); });
+  } else { SCENES.forEach(sc => list.push(...sc.img)); first = 2; }
+  const q = list.filter(s => !ok(imgs.get(s)));
+  let done = list.length - q.length, inflight = 0;
+  const bar = () => { $('#loadBar').style.transform = `scaleX(${Math.min(1, done / first).toFixed(3)})`; if (done >= first) $('#loader').classList.add('done'); };
+  const pump = () => {
+    while (inflight < 6 && q.length) {
+      const im = load(q.shift()); inflight++;
+      const fin = () => { inflight--; done++; lastKey = ''; bar(); pump(); };
+      if (im.complete) setTimeout(fin); else { im.addEventListener('load', fin, { once: true }); im.addEventListener('error', fin, { once: true }); }
+    }
+  };
+  bar(); pump();
+}
+// AVIF when the browser opens the first frame, JPG otherwise
+function pickFormat(go) {
+  if (!FR || !(FR.ext || []).includes('avif')) return go();
+  const im = new Image(); let d = false;
+  const pick = yes => { if (d) return; d = true; EXT = yes ? 'avif' : 'jpg'; go(); };
+  // a browser can read an AVIF's size and still fail to decode it: draw it and look at a pixel
+  im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 2; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 2, 2); pick(x.getImageData(0, 0, 1, 1).data[3] > 0); } catch (e) { pick(false); } };
+  im.onerror = () => pick(false);
+  setTimeout(() => pick(false), 3000);
+  im.src = `frames/${SCENES[0].id}/f_0001.avif`;
+}
+setTimeout(() => $('#loader').classList.add('done'), 6000);
+
+function resize() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = stage.clientWidth; H = stage.clientHeight;
+  for (const c of [cv, sm]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
+  lastKey = ''; initSmoke();
+  const md = portrait() ? 'p' : 'l';
+  if (FR && mode && md !== mode) startLoading();   // the other frame set for the new screen shape
+  mode = md;
+}
+// cover-fit with a focal point and a zoom around it
+function cover(im, alpha, z, fx = .5, fy = .5, drift = 0) {
+  if (!ok(im) || alpha <= 0) return;
+  const iw = im.naturalWidth, ih = im.naturalHeight, s = Math.max(W / iw, H / ih) * z;
+  const dw = iw * s, dh = ih * s;
+  let dx = W / 2 - dw * fx + drift * W, dy = H / 2 - dh * fy;
+  dx = Math.min(0, Math.max(W - dw, dx)); dy = Math.min(0, Math.max(H - dh, dy));
+  g.globalAlpha = alpha; g.drawImage(im, dx, dy, dw, dh); g.globalAlpha = 1;
+}
+function drawScene(sc, t, alpha) {
+  if (FR && FR[sc.id]) {
+    // the frame for this point of the scroll, blended into the next one; until it arrives, the nearest frame already loaded
+    const n = FR[sc.id].n, x = t * (n - 1), i = Math.floor(x), f = x - i;
+    let a = load(seqSrc(sc, i));
+    if (!ok(a)) { for (let j = i - 1; j >= 0; j--) { const b = imgs.get(seqSrc(sc, j)); if (ok(b)) { a = b; break; } } }
+    if (!ok(a)) { for (let j = i + 1; j < n; j++) { const b = imgs.get(seqSrc(sc, j)); if (ok(b)) { a = b; break; } } }
+    cover(a, alpha, 1);
+    if (f > .01 && i + 1 < n) { const b = load(seqSrc(sc, i + 1)); if (ok(b)) cover(b, alpha * f, 1); }
+    return;
+  }
+  // provisional: two stills, slow push-in, crossfade in the middle
+  const k = sstep(.4, .62, t), z = 1.02 + .12 * t, p = portrait();
+  cover(load(sc.img[0]), alpha * (1 - k), z, .5, sc.fy[0], p ? 0 : -.02 * t);
+  cover(load(sc.img[1]), alpha * k, z + .02, .5, sc.fy[1], p ? 0 : .02 * (1 - t));
+}
+function render() {
+  const key = P.toFixed(4) + W + 'x' + H;
+  if (key === lastKey) return; lastKey = key;
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+  const last = SCENES.length - 1;
+  SCENES.forEach((sc, i) => {
+    const pad = .035;                 // scenes overlap through black
+    if (P < sc.a - pad && i > 0) return;
+    if (P > sc.b + pad && i < last) return;
+    const t = clamp((P - sc.a) / (sc.b - sc.a));
+    let al = 1;
+    if (i > 0) al *= sstep(sc.a - pad * .2, sc.a + pad, P);
+    if (i < last) al *= 1 - sstep(sc.b - pad, sc.b + pad * .2, P);
+    if (i === 0 && P < sc.a) al = .55 + .45 * sstep(0, sc.a, P);
+    drawScene(sc, t, al);
+  });
+  // ending: darken under the logo
+  const end = sstep(.86, .95, P);
+  if (end > 0) { g.fillStyle = `rgba(0,0,0,${.66 * end})`; g.fillRect(0, 0, W, H); }
+  // captions
+  caps.forEach(c => {
+    const a = +c.dataset.a, b = +c.dataset.b, isFirst = c.hasAttribute('data-first');
+    const inn = isFirst ? 1 : sstep(a, a + .035, P), out = 1 - sstep(b - .03, b, P);
+    const o = Math.min(inn, out);
+    c.style.opacity = o.toFixed(3);
+    c.style.transform = `translateY(${((1 - inn) * 30 - (1 - out) * 30).toFixed(1)}px)`;
+  });
+  const e = sstep(.9, .95, P);
+  endcard.style.opacity = e.toFixed(3);
+  endcard.style.pointerEvents = e > .6 ? 'auto' : 'none';
+  endcard.querySelector('.logo').style.transform = `scale(${(1.08 - .08 * e).toFixed(3)})`;
+  shade.style.opacity = (1 - e).toFixed(3);
+  cue.style.opacity = P < .03 ? 1 : 0;
+  chapters.style.opacity = P > .06 && P < .88 ? 1 : 0;
+  skip.style.opacity = P < .88 ? 1 : 0; skip.style.pointerEvents = P < .88 ? 'auto' : 'none';
+  $$('button', chapters).forEach((btn, i) => btn.classList.toggle('on', P >= SCENES[i].a && P < SCENES[i].b));
+}
+
+/* smoke: soft puffs rising at the end of the brace scene */
+let puffs = [];
+function initSmoke() {
+  const n = W < 700 ? 22 : 38;
+  puffs = Array.from({ length: n }, () => newPuff(true));
+}
+function newPuff(any) {
+  return { x: W * (.15 + Math.random() * .7), y: any ? H * (.2 + Math.random() * .9) : H * (1 + Math.random() * .2), r: (W < 700 ? 90 : 160) * (.6 + Math.random()), vy: 14 + Math.random() * 22, vx: (Math.random() - .5) * 10, a: .05 + Math.random() * .08, ph: Math.random() * 6.28 };
+}
+let tPrev = performance.now();
+function smoke(now) {
+  const dt = Math.min(.05, (now - tPrev) / 1000); tPrev = now;
+  const k = sstep(.74, .9, P) * (1 - .55 * sstep(.93, 1, P));
+  sg.setTransform(DPR, 0, 0, DPR, 0, 0); sg.clearRect(0, 0, W, H);
+  if (k <= 0.002 || reduced) return;
+  for (const p of puffs) {
+    p.y -= p.vy * dt; p.x += (p.vx + Math.sin(now / 1400 + p.ph) * 8) * dt; p.r += 6 * dt;
+    if (p.y < -p.r) Object.assign(p, newPuff(false));
+    const gr = sg.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+    const a = p.a * k * clamp(1.2 - p.y / H * .4);
+    gr.addColorStop(0, `rgba(214,205,192,${a})`); gr.addColorStop(1, 'rgba(214,205,192,0)');
+    sg.fillStyle = gr; sg.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+  }
+}
+function progress() {
+  const r = intro.getBoundingClientRect(), total = intro.offsetHeight - H;
+  P = clamp(-r.top / Math.max(1, total));
+}
+function loop(now) {
+  progress(); render(); smoke(now);
+  const r = intro.getBoundingClientRect();
+  if (r.bottom > 0) requestAnimationFrame(loop); else { running = false; }
+}
+function kick() { if (!running) { running = true; requestAnimationFrame(loop); } }
+addEventListener('scroll', kick, { passive: true });
+addEventListener('resize', () => { resize(); kick(); });
+resize(); pickFormat(startLoading); kick();
+const goTo = p => { const total = intro.offsetHeight - H; scrollTo({ top: intro.offsetTop + total * p, behavior: reduced ? 'auto' : 'smooth' }); };
+$$('button', chapters).forEach(b => b.addEventListener('click', () => goTo(+b.dataset.go + .02)));
+skip.addEventListener('click', () => $('#menu').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }));
+
+/* ================= top bar, drawer, reveal ================= */
+const topbar = $('#topbar'), wa = $('#wa');
+const onScroll = () => {
+  const past = scrollY > intro.offsetTop + intro.offsetHeight - H * 1.05;
+  topbar.classList.toggle('solid', past);
+  wa.classList.toggle('hide', !past);
+};
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+$('#annClose').addEventListener('click', () => document.body.classList.add('ann-off'));
+const drawer = $('#drawer');
+const setDrawer = o => { drawer.classList.toggle('open', o); drawer.setAttribute('aria-hidden', !o); };
+$('#burger').addEventListener('click', () => setDrawer(true));
+$('#drawerClose').addEventListener('click', () => setDrawer(false));
+$$('a', drawer).forEach(a => a.addEventListener('click', () => setDrawer(false)));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('.reveal').forEach(el => io.observe(el));
+$('#yr').textContent = new Date().getFullYear();
+
+/* ================= menu (dal loro Deliveroo + i post di dicembre 2026) ================= */
+// p = prezzo in euro (null = in sala), al = allergeni come indicati, pop = "Popolare" su Deliveroo, nuovo = nei post di dicembre
+const MENU = [
+  { id: 'sushi', t: 'Sushi', img: 'foto/sushi_3.jpg', cap: 'Roll scottato al momento', groups: [
+    { h: 'Nigiri', items: [
+      ['Nigiri di salmone', 'Ponzu e germogli', 5, '', 1],
+      ['Nigiri di gambero rosso', 'Zeste di bergamotto', 7],
+      ['Nigiri di tonno', 'Wasabi kizami', 6],
+      ['Nigiri di wagyu', "Wagyu scottato con salsa all'aglio nero", 9, '3'],
+    ]},
+    { h: 'Roll', items: [
+      ['Roll speciale', 'Scampo, ricciola, tonno, salmone, mango e yuzu', 16, '', 1],
+      ['Roll di salmone tartare', 'Mandorla, cream fresh, avocado, cipollina, spicy mayo, teriyaki e tobikko', 14, '', 1],
+      ['Roll di ricciola', 'Mango, avocado, cipollina, zest di lime', 14, '', 1],
+      ['Roll di gambero rosso', 'Ricciola, burratina, mango e bergamotto', 18],
+      ['Roll wagyu', "Wagyu scottato, asparago in tempura, avocado, insalata e salsa all'aglio nero", 18, '1, 3'],
+      ['Salmone ikura', 'Salmone in due consistenze, avocado, erba cipollina e ikura', 15, '4'],
+      ['Tonno piccante', "Tonno piccante, avocado, cipolla croccante e riduzione alla 'nduja", 15, '1, 4'],
+      ['Roll di tonno e cetriolo', 'Tonno, cetriolo, mango, avocado, erba cipollina e tempura soffiata', 15, '1, 4'],
+      ['Capasanta e mela', 'Capasanta, mela verde, mango, tempura soffiata e salsa al frutto della passione', 15, '1, 14'],
+      ['Salmone panato', 'Salmone in tempura, cream fresh, avocado, insalata, spicy mayo, teriyaki e scaglie di mandorla', 14, '1, 3, 4, 6, 7, 8'],
+      ['Roll di salmone e gambero', 'Tempura, spicy mayo, teriyaki e sesamo', 14],
+      ['Roll di gambero in tempura', 'Avocado, teriyaki, spicy mayo e sesamo', 14],
+    ]},
+  ]},
+  { id: 'crudi', t: 'Crudi e gyoza', img: 'foto/sushi_2.jpg', cap: 'Nigiri di wagyu scottato', groups: [
+    { h: 'Raw', items: [
+      ['Sashimi di salmone', 'Salsa ponzu e wakame', 11],
+      ['Ceviche di ricciola', 'Mango, leche de tigre, coriandolo e peperoncino', 13],
+    ]},
+    { h: 'Gyoza', items: [
+      ['Gyoza di gambero', 'Laccati con fondo di pesce e bottarga', 9],
+      ['Gyoza di wagyu', 'Laccati con jus di manzo', 10],
+      ['Gyoza veggy', 'Laccati con demi-glace vegetale', 8],
+    ]},
+  ]},
+  { id: 'tacos', t: 'Tacos', img: 'foto/tacos_2.jpg', cap: 'Ogni giovedì è Thursday Tacos', groups: [
+    { h: 'Tacos', note: 'Tortilla di mais, al pezzo.', items: [
+      ['Taco di salmone', 'Guacamole, formaggio fresco, mandorla, teriyaki e spicy mayo', 8, '', 1],
+      ['Taco con tempura di mazzancolle', 'Avocado, iceberg, spicy mayo e teriyaki', 8],
+      ['Taco di tonno', 'Tonno, guacamole e iceberg', 8, '4'],
+      ['Taco di manzo', 'Manzo saltato con pomodoro e cipolla, erba cipollina, peperoncino, formaggio fuso e mayo alle erbe', 8, '3, 7'],
+      ['Taco di pollo fritto', 'Pollo panato, guacamole, salsa sriracha, iceberg e cipolla in agro', 7, '1, 3'],
+      ['Taco vegetale', 'Guacamole, insalata di verdure, cetriolo marinato, wakame, tofu, lime e scaglie di mandorla', 7],
+    ]},
+  ]},
+  { id: 'poke', t: 'Poke', img: 'foto/pranzo_1.jpg', cap: 'Anche nel Menu Poke del pranzo', groups: [
+    { h: 'Poke', items: [
+      ['Poke di salmone', 'Riso sushi, salmone, avocado, mango, edamame, salsa ponzu e sesamo', 14],
+      ['Poke di tonno', 'Riso sushi, tonno, avocado, mango, edamame, salsa sriracha e sesamo', 15],
+      ['Poke di gambero', 'Gambero in tempura, riso sushi, avocado, wakame, pomodorini, edamame, sesamo e teriyaki', 14],
+      ['Poke veggy', 'Tofu, riso sushi, avocado, wakame, pomodorini, mango, edamame, sesamo e salsa poke', 12],
+    ]},
+  ]},
+  { id: 'brace', t: 'Brace', img: 'foto/brace_2.jpg', cap: 'Steak AOS', groups: [
+    { h: 'Steak AOS', note: 'Le novità del menu di dicembre. Tagli e prezzi del giorno in sala.', items: [
+      ['Picanha', 'Il taglio brasiliano con la sua copertura di grasso, alla brace', null, '', 0, 1],
+      ['Cuberoll argentino', 'Preparato con cura e precisione, per chi cerca un taglio ricercato', null, '', 0, 1],
+      ['Ribeye di wagyu A5', 'La carne giapponese più marmorizzata, alla brace', null, '', 0, 1],
+      ['Stick tartare', "Tartare di cuberoll argentino, senape antica, crema all'uovo, pecorino e guanciale di maiale nero", null, '', 0, 1],
+    ]},
+  ]},
+  { id: 'inizio', t: 'Per iniziare', img: 'foto/tartare_1.jpg', cap: 'Stick tartare', groups: [
+    { h: 'Dippers e pane', items: [
+      ['Guacamole', 'Avocado e pico de gallo con nachos', 7],
+      ['Hummus di ceci', 'Coriandolo, aneto e paprika', 6],
+      ['Tzatziki', 'Yogurt di pecora, cetriolo e origano greco', 6],
+      ['Pita alla paprika', '', 4],
+    ]},
+    { h: 'Appetizers', items: [
+      ['Tempura di mazzancolle', 'Teriyaki, sesamo e mayo piccante verde', 11],
+      ['Edamame', 'Con sale Maldon', 6, '6'],
+      ['Patate dolci', "Stick di patate dolci con salsa all'aglio nero", 5, '3'],
+    ]},
+  ]},
+  { id: 'dolci', t: 'Dolci e vini', img: 'foto/locale_2.jpg', cap: 'Il bancone', groups: [
+    { h: 'Dolci', items: [
+      ['Churros', 'Con dulce de leche', 6],
+      ['Cheesecake al maracuja', 'Con salsa al frutto della passione', 7, '1, 3, 7'],
+    ]},
+    { h: 'Vini', note: 'In bottiglia. La carta completa in sala.', items: [
+      ['Marechiaro · Ippolito', 'Calabria', 20],
+      ['Pecorello · Ippolito', 'Calabria', 20],
+      ['I Mori · Ippolito', 'Calabria', 20],
+      ['Ripasso · Bertani', 'Veneto', 32],
+      ['Villa Antinori · Antinori', 'Toscana', 32],
+    ]},
+  ]},
+];
+const tabs = $('#tabs'), list = $('#menuList'), mImg = $('#menuImg'), mCap = $('#menuCap'), q = $('#q');
+let cur = 'sushi';
+const euro = p => p == null ? '<span class="price ask">in sala</span>' : `<span class="price">€ ${p}</span>`;
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function dishHTML([name, desc, p, al = '', pop = 0, nuovo = 0]) {
+  const tags = [nuovo ? '<span class="tag new">Novità</span>' : '', pop ? '<span class="tag pop">I più ordinati</span>' : '', al ? `<span class="tag">Allergeni ${al}</span>` : ''].join('');
+  return `<div class="dish"><div class="row"><span class="name">${esc(name)}</span><span class="dots"></span>${euro(p)}</div>${desc ? `<div class="desc">${esc(desc)}</div>` : ''}${tags ? `<div class="meta">${tags}</div>` : ''}</div>`;
+}
+function setPhoto(src, cap) {
+  if (mImg.getAttribute('src') === src) { mCap.textContent = cap; return; }
+  mImg.classList.add('out');
+  const im = new Image(); im.src = src;
+  const swap = () => { mImg.src = src; mImg.alt = cap; mCap.textContent = cap; requestAnimationFrame(() => mImg.classList.remove('out')); };
+  im.complete ? setTimeout(swap, 180) : im.onload = () => setTimeout(swap, 60);
+}
+function show(id) {
+  cur = id; const c = MENU.find(m => m.id === id);
+  $$('button', tabs).forEach(b => { const on = b.dataset.id === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  list.innerHTML = c.groups.map(gr => `<div class="group"><h3>${gr.h}</h3>${gr.note ? `<p class="gnote">${gr.note}</p>` : ''}${gr.items.map(dishHTML).join('')}</div>`).join('');
+  setPhoto(c.img, c.cap);
+}
+function search(s) {
+  const k = s.trim().toLowerCase();
+  if (!k) { show(cur); return; }
+  $$('button', tabs).forEach(b => b.classList.remove('on'));
+  const hits = [];
+  MENU.forEach(c => c.groups.forEach(gr => gr.items.forEach(it => { if ((it[0] + ' ' + it[1]).toLowerCase().includes(k)) hits.push([c.t, it]); })));
+  list.innerHTML = hits.length ? `<div class="group"><h3>${hits.length} ${hits.length === 1 ? 'piatto' : 'piatti'} con «${esc(s.trim())}»</h3>${hits.map(h => dishHTML(h[1])).join('')}</div>` : `<p class="empty">Nessun piatto con «${esc(s.trim())}». Chiedi in sala: il menu cambia con le proposte della settimana.</p>`;
+}
+tabs.innerHTML = MENU.map(m => `<button role="tab" data-id="${m.id}">${m.t}</button>`).join('');
+$$('button', tabs).forEach(b => b.addEventListener('click', () => { q.value = ''; show(b.dataset.id); }));
+q.addEventListener('input', () => search(q.value));
+show('sushi');
+
+/* ================= booking → WhatsApp ================= */
+const PHONE = '393206236229';
+const fDate = $('#fDate'), fTime = $('#fTime'), fPeople = $('#fPeople'), fName = $('#fName'), fNote = $('#fNote'), err = $('#err');
+let meal = 'cena', seat = '';
+const pad2 = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+const today = new Date(); fDate.min = iso(today); fDate.value = iso(today);
+const CLOSED = ['2026-12-24', '2026-12-25', '2026-12-31'];
+function slots() {
+  const [h0, m0, h1, m1] = meal === 'pranzo' ? [12, 30, 14, 45] : [19, 30, 23, 0];
+  const out = []; for (let t = h0 * 60 + m0; t <= h1 * 60 + m1; t += 15) out.push(`${pad2(Math.floor(t / 60))}:${pad2(t % 60)}`);
+  const keep = fTime.value; fTime.innerHTML = out.map(s => `<option>${s}</option>`).join('');
+  fTime.value = out.includes(keep) ? keep : (meal === 'pranzo' ? '13:00' : '20:30');
+}
+fPeople.innerHTML = Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}">${i + 1} ${i ? 'persone' : 'persona'}</option>`).join('') + '<option value="più di 10">Più di 10</option>';
+fPeople.value = '2';
+function setMeal(m) { meal = m; $$('.seg button').forEach(b => b.classList.toggle('on', b.dataset.meal === m)); slots(); }
+$$('.seg button').forEach(b => b.addEventListener('click', () => setMeal(b.dataset.meal)));
+$$('[data-meal]').forEach(a => { if (a.tagName === 'A') a.addEventListener('click', () => setMeal(a.dataset.meal)); });
+$$('#seats button').forEach(b => b.addEventListener('click', () => { seat = b.dataset.v; $$('#seats button').forEach(x => x.classList.toggle('on', x === b)); }));
+setMeal('cena');
+$('#book').addEventListener('submit', e => {
+  e.preventDefault(); err.textContent = '';
+  if (!fDate.value) { err.textContent = 'Scegli il giorno.'; return; }
+  if (!fName.value.trim()) { err.textContent = 'Scrivi il tuo nome.'; fName.focus(); return; }
+  const d = new Date(fDate.value + 'T12:00:00');
+  if (CLOSED.includes(fDate.value)) { err.textContent = 'In quel giorno il locale è chiuso per le feste.'; return; }
+  const decMonday = d.getMonth() === 11 && d.getFullYear() === 2026;
+  if (d.getDay() === 1 && !decMonday) { err.textContent = 'Il lunedì il locale è chiuso.'; return; }
+  const giorno = d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+  const people = fPeople.value === 'più di 10' ? 'più di 10 persone' : `${fPeople.value} ${fPeople.value === '1' ? 'persona' : 'persone'}`;
+  let msg = `Ciao AOS, vorrei prenotare un tavolo per ${meal}: ${giorno} alle ${fTime.value}, ${people}${seat ? ', ' + seat : ''}. Nome: ${fName.value.trim()}.`;
+  if (fNote.value.trim()) msg += ` Note: ${fNote.value.trim()}`;
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+});
+})();
+</script>
+</body>
+</html>
