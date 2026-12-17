@@ -520,6 +520,7 @@ function load(src) {
 const ok = im => im && im.complete && im.naturalWidth > 0;
 const portrait = () => W < H;
 const useM = sc => portrait() && FR[sc.id].m;
+const nOf = sc => (useM(sc) && FR[sc.id].nm) || FR[sc.id].n;   // the phone set can have its own length (vertical clips)
 const seqSrc = (sc, i) => `${useM(sc) ? 'frames_m' : 'frames'}/${sc.id}/f_${String(i + 1).padStart(4, '0')}.${EXT}`;
 
 // loading: coarse to fine (one frame in six of every scene, then the rest); the loader lifts after the coarse pass
@@ -528,9 +529,9 @@ function startLoading() {
   const list = [];
   let first;
   if (FR) {
-    SCENES.forEach(sc => { for (let i = 0; i < FR[sc.id].n; i += STEP) list.push(seqSrc(sc, i)); });
+    SCENES.forEach(sc => { for (let i = 0; i < nOf(sc); i += STEP) list.push(seqSrc(sc, i)); });
     first = list.length;
-    SCENES.forEach(sc => { for (let i = 0; i < FR[sc.id].n; i++) if (i % STEP) list.push(seqSrc(sc, i)); });
+    SCENES.forEach(sc => { for (let i = 0; i < nOf(sc); i++) if (i % STEP) list.push(seqSrc(sc, i)); });
   } else { SCENES.forEach(sc => list.push(...sc.img)); first = 2; }
   const q = list.filter(s => !ok(imgs.get(s)));
   let done = list.length - q.length, inflight = 0;
@@ -578,7 +579,7 @@ function cover(im, alpha, z, fx = .5, fy = .5, drift = 0) {
 function drawScene(sc, t, alpha) {
   if (FR && FR[sc.id]) {
     // the frame for this point of the scroll, blended into the next one; until it arrives, the nearest frame already loaded
-    const n = FR[sc.id].n, x = t * (n - 1), i = Math.floor(x), f = x - i;
+    const n = nOf(sc), x = t * (n - 1), i = Math.floor(x), f = x - i;
     let a = load(seqSrc(sc, i));
     if (!ok(a)) { for (let j = i - 1; j >= 0; j--) { const b = imgs.get(seqSrc(sc, j)); if (ok(b)) { a = b; break; } } }
     if (!ok(a)) { for (let j = i + 1; j < n; j++) { const b = imgs.get(seqSrc(sc, j)); if (ok(b)) { a = b; break; } } }
